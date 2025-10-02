@@ -1,73 +1,109 @@
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Для локального запуска проекта вам потребуется:
+Node.js (рекомендуется LTS-версия, например, 20.x)
+npm (обычно поставляется вместе с Node.js) или Yarn / pnpm
+Для запуска проекта с помощью Docker вам потребуется:
+Docker Desktop (для Windows/macOS) или Docker Engine (для Linux)
+Локальный запуск
+Следуйте этим инструкциям, чтобы запустить приложение на вашей машине.
+1. Клонирование репозитория
+   Сначала клонируйте репозиторий на свою локальную машину:
+   code
+   Bash
+   git clone https://github.com/Maksimizmylove/react-app.git
+   cd react-app
+   (Замените https://github.com/Maksimizmylove/react-app.git на актуальный URL вашего репозитория, если он изменится.)
+2. Установка зависимостей
+   Перейдите в корневую директорию проекта и установите все необходимые зависимости:
+   code
+   Bash
+   npm install
+# или
+# yarn install
+# или
+# pnpm install
+3. Запуск в режиме разработки
+   Чтобы запустить приложение в режиме разработки с горячей перезагрузкой (hot-reloading):
+   code
+   Bash
+   npm run dev
+# или
+# yarn dev
+# или
+# pnpm dev
+Приложение будет доступно по адресу http://localhost:5173 (или другому порту, указанному в консоли).
+4. Сборка для продакшена
+   Для создания оптимизированной сборки проекта для развертывания:
+   code
+   Bash
+   npm run build
+# или
+# yarn build
+# или
+# pnpm build
+Результаты сборки будут находиться в папке dist/. Вы можете обслуживать эти статические файлы с помощью любого веб-сервера (например, Nginx, Apache, или просто открыть index.html в браузере, хотя для SPA это не всегда идеально из-за маршрутизации).
+Запуск с помощью Docker
+Для более удобного и изолированного развертывания вы можете использовать Docker.
+1. Требования к Docker
+   Убедитесь, что Docker установлен и запущен на вашей системе.
+2. Сборка Docker-образа
+   В корневой директории проекта, где находится Dockerfile, выполните команду для сборки образа:
+   code
+   Bash
+   docker build -t news-app-frontend .
+   Это создаст Docker-образ с именем news-app-frontend. Процесс сборки может занять несколько минут.
+3. Запуск Docker-контейнера
+   После успешной сборки образа, запустите контейнер:
+   code
+   Bash
+   docker run -p 80:80 news-app-frontend
+   -p 80:80: Маппинг порта 80 контейнера на порт 80 вашей хост-машины. Если порт 80 занят, вы можете использовать другой, например: -p 3000:80, тогда приложение будет доступно по http://localhost:3000.
+   Откройте ваш браузер и перейдите по адресу http://localhost (или порт, который вы указали).
+4. Запуск с Docker Compose (рекомендуется)
+   Если у вас уже есть файл docker-compose.yml (как мы его создавали ранее), вы можете использовать его для более удобного управления.
+   code
+   Bash
+   docker-compose up --build -d
+   --build: Пересобирает образ, если Dockerfile или его контекст были изменены.
+   -d: Запускает контейнер в фоновом режиме.
+   После запуска приложение будет доступно по адресу http://localhost.
+   Для остановки и удаления контейнеров, созданных Docker Compose:
+   code
+   Bash
+   docker-compose down
+   Используемые технологии
+   React: Библиотека для создания пользовательских интерфейсов.
+   Vite: Быстрый инструмент для сборки фронтенда.
+   TypeScript: Язык программирования, добавляющий статическую типизацию в JavaScript.
+   Redux Toolkit: Официальный, рекомендуемый способ написания логики Redux.
+   React Router: Для навигации в одностраничном приложении.
+   Material-UI (MUI): Библиотека React-компонентов для быстрого создания современного UI.
+   Docker: Для контейнеризации приложения.
+   Структура проекта
+   code
+   Code
+   .
+   ├── public/                 # Статические файлы
+   ├── src/
+   │   ├── app/                # Конфигурация Redux Store
+   │   │   └── store.ts
+   │   ├── feature/
+   │   │   ├── favorites/      # Логика и компоненты для избранных постов
+   │   │   │   ├── FavoritePosts.tsx
+   │   │   │   └── favorite.ts (Redux Slice)
+   │   │   └── posts/          # Логика и компоненты для основного списка постов
+   │   │       ├── AddPostForm.tsx
+   │   │       ├── Item.tsx
+   │   │       ├── List.tsx
+   │   │       ├── addedPostsSlice.ts (Redux Slice для добавленных постов)
+   │   │       └── postsSlice.ts (Redux Slice для постов из API)
+   │   ├── App.tsx             # Главный компонент приложения
+   │   ├── index.css           # Глобальные стили
+   │   └── main.tsx            # Точка входа в приложение
+   ├── Dockerfile              # Инструкции для сборки Docker-образа
+   ├── docker-compose.yml      # Конфигурация Docker Compose
+   ├── .dockerignore           # Файлы, игнорируемые Docker при сборке
+   ├── package.json            # Описание проекта и зависимости
+   ├── package-lock.json       # Заблокированные версии зависимостей
+   ├── tsconfig.json           # Конфигурация TypeScript
+   ├── vite.config.ts          # Конфигурация Vite
+   └── README.md               # Этот файл
